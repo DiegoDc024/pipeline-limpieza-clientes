@@ -1,0 +1,398 @@
+# Contrato de salida de los datos consolidados (etapa 7).
+# Lo lee notebooks/etapa_7_validacion.ipynb. Las reglas se cambian aquí, no en el notebook.
+#
+# config/columnas.toml solo revisa la estructura del archivo recién llegado. Este contrato revisa los
+# datos ya limpios: tipos finales, formatos canónicos y coherencia entre columnas y entre las dos tablas.
+# Los catálogos, los valores de relleno, las fechas de referencia y las reglas de consolidación están en
+# config/limpieza.toml, para no tener el mismo valor en dos archivos.
+
+[contrato]
+version = "1.0.0"
+descripcion = "Contrato estricto de la capa oro: entidades consolidadas (56 columnas) y tabla secundaria multivalor (6 columnas)."
+
+[esquema]
+# Opciones de Pandera:
+# - coerce = false: no convierte tipos al validar. Si llega un tipo equivocado, falló una etapa anterior.
+# - strict = true: rechaza cualquier columna que no esté declarada, como una _match olvidada.
+# - ordered = true: exige las columnas en el orden de este archivo.
+coerce  = false
+strict  = true
+ordered = true
+
+[publicacion]
+# Los archivos solo se mueven a datos/oro/ si pasan la validación.
+directorio = "datos/oro"
+entidades  = "clientes.parquet"
+valores    = "clientes_valores.parquet"
+informe    = "registro/etapa_7_validacion.csv"
+
+[patrones]
+# Formato de los valores canónicos.
+# Se usa [0-9] en lugar de \d porque en Polars \d también acepta cifras de otros alfabetos.
+id_registro   = "^[^:\\s]+:[0-9]{6}$"
+id_cliente    = "^[0-9]{7}$"
+dni           = "^[0-9]{8}[A-Z]$"
+codigo_postal = "^(0[1-9]|[1-4][0-9]|5[0-2])[0-9]{3}$"
+telefono_e164 = "^\\+[1-9][0-9]{6,14}$"
+telefono_pais = "^[A-Z]{2}$"
+telefono_ext  = "^[0-9]+$"
+email         = "^[a-z0-9._%+-]+@[a-z0-9.-]+\\.[a-z]{2,}$"
+direccion     = "^Calle .+ [0-9]+$"
+
+[dominios]
+# Listas cerradas que no están en config/limpieza.toml.
+telefono_tipo = [
+    "fijo", "móvil", "fijo o móvil", "gratuito", "tarificación especial",
+    "coste compartido", "VoIP", "personal", "busca", "UAN", "buzón", "desconocido",
+]
+reglas_base = ["una fila", "iguales", "sin valor"]   # se suman a las reglas de cada campo en limpieza.toml
+campos_secundaria = ["id_cliente", "telefono", "email"]
+
+[rangos]
+# Los límites de las fechas se leen de config/limpieza.toml.
+n_registros_min   = 1
+apariciones_min   = 1
+importe_total_min = "0.00"   # Decimal(12,2); la 4.3a ya descarta los negativos
+
+[umbrales]
+# Dan un aviso, pero no impiden publicar. Se fijaron con margen sobre los valores de esta carga, para que
+# salten si el origen empeora o si Splink empieza a unir de más.
+conflicto_cp_ciudad    = 0.01   # ≤ 1,0 % sobre entidades comparables (actual: 0,30 %, 25/8.332)
+conflicto_alta_nac     = 0.02   # ≤ 2,0 % sobre entidades comparables (actual: 1,36 %, 108/7.953)
+tamano_cluster_max     = 10     # filas por entidad; más apuntaría a clústeres encadenados en Splink (actual: 3)
+tasa_reduccion_max     = 0.30   # ≤ 30 % de filas fusionadas (actual: 14,40 %, 10.000 → 8.560)
+sin_identificador_max  = 0.01   # ≤ 1,0 % sin dni, telefono ni email a la vez (actual: 0,04 %, 3/8.560)
+
+[umbrales.nulos]
+# Proporción máxima de nulos por campo; si se supera, da un aviso.
+# id_cliente, direccion y fuente no están porque son obligatorios: un solo nulo es un error.
+# telefono_ext y direccion_complemento tampoco, porque lo normal es que falten.
+nombre         = 0.01   # actual: 0,06 % (5 letra_perdida)
+apellido       = 0.01   # actual: 0,04 % (3 letra_perdida)
+codigo_postal  = 0.05   # actual: 1,13 %
+ciudad         = 0.05   # actual: 1,54 %
+fecha_alta     = 0.05   # actual: 1,68 %
+email          = 0.10   # actual: 4,88 %
+importe_total  = 0.10   # actual: 4,74 %
+fecha_nac_anio = 0.10   # actual: 5,47 %
+fecha_nac      = 0.10   # actual: 5,92 %
+dni            = 0.10   # actual: 6,81 %
+activo         = 0.12   # actual: 9,12 % (incluye la "X", que no se interpreta)
+telefono       = 0.15   # actual: 12,42 % (incluye números no asignados y valores de relleno)
+
+# Tabla de entidades (56 columnas). El orden de estas entradas es el que exige ordered = true.
+# Tipos que admite el notebook: String, UInt32, Int32, Int16, Boolean, Date,
+# Decimal(12,2), List(String).
+
+[[entidades.columnas]]
+nombre = "id_entidad"
+tipo = "String"
+nullable = false
+unique = true
+
+[[entidades.columnas]]
+nombre = "n_registros"
+tipo = "UInt32"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "id_cliente"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "id_cliente_origen"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "id_cliente_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "nombre"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "nombre_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "nombre_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "apellido"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "apellido_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "apellido_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "dni"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "dni_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "dni_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "fecha_nac"
+tipo = "Date"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "fecha_nac_anio"
+tipo = "Int16"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "fecha_nac_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "fecha_nac_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "telefono"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "telefono_tipo"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "telefono_pais"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "telefono_ext"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "telefono_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "telefono_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "email"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "email_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "email_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "codigo_postal"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "codigo_postal_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "codigo_postal_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "ciudad"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "ciudad_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "ciudad_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "direccion"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "direccion_origen"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "direccion_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "direccion_complemento"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "direccion_complemento_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "direccion_complemento_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "fecha_alta"
+tipo = "Date"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "fecha_alta_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "fecha_alta_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "importe_total"
+tipo = "Decimal(12,2)"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "importe_total_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "importe_total_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "activo"
+tipo = "Boolean"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "activo_origen"
+tipo = "String"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "activo_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "fuente"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "fuente_origen"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "fuente_regla"
+tipo = "String"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "fuentes"
+tipo = "List(String)"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "complemento_varios"
+tipo = "Boolean"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "nombre_apellido_intercambiados"
+tipo = "Boolean"
+nullable = false
+
+[[entidades.columnas]]
+nombre = "conflicto_cp_ciudad"
+tipo = "Boolean"
+nullable = true
+
+[[entidades.columnas]]
+nombre = "conflicto_alta_nac"
+tipo = "Boolean"
+nullable = true
+
+# Tabla de valores secundarios (6 columnas)
+
+[[valores.columnas]]
+nombre = "id_entidad"
+tipo = "String"
+nullable = false
+
+[[valores.columnas]]
+nombre = "campo"
+tipo = "String"
+nullable = false
+
+[[valores.columnas]]
+nombre = "valor"
+tipo = "String"
+nullable = false
+
+[[valores.columnas]]
+nombre = "id_registro"
+tipo = "String"
+nullable = false
+
+[[valores.columnas]]
+nombre = "apariciones"
+tipo = "Int32"
+nullable = false
+
+[[valores.columnas]]
+nombre = "principal"
+tipo = "Boolean"
+nullable = false

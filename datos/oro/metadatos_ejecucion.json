@@ -1,0 +1,99 @@
+{
+  "id_ejecucion": "2026-11-11_3d7833cbef24",
+  "contrato_salida_version": "1.0.0",
+  "fecha_carga": "2026-11-11",
+  "fecha_exportacion_origen": "2026-09-01",
+  "origen": {
+    "ruta": "datos/raw/dataset_sucio.csv",
+    "bytes": 1508088,
+    "sha256": "3d7833cbef247e2e9d906957366ae61d2de82e3fe324da075b9a0a0aa3143210"
+  },
+  "versiones": {
+    "python": "3.14.7",
+    "polars": "2.0.0",
+    "duckdb": "1.5.6",
+    "pandera": "0.36.0",
+    "ftfy": "6.3.1",
+    "phonenumbers": "9.0.44",
+    "email-validator": "2.3.0",
+    "splink": "5.0.0",
+    "pyarrow": "26.0.0"
+  },
+  "configuracion": {
+    "cfg_columnas": {
+      "ruta": "config/columnas.toml",
+      "sha256": "5990abb7686731270f625b9216ff86254403a3307f9cb57a4e6cc50d6ced8457"
+    },
+    "cfg_limpieza": {
+      "ruta": "config/limpieza.toml",
+      "sha256": "6e142dbb9fd445d3dbc2a26a4e3f7e47ed1a9e16cd194e617bb5f5692162b821"
+    },
+    "cfg_salida": {
+      "ruta": "config/salida.toml",
+      "sha256": "028ff302fc6a00d31e5d8f2f46886fc683057513f86c9d59517c40dc91eeee3e"
+    },
+    "modelo_splink": {
+      "ruta": "config/modelo_splink.json",
+      "sha256": "f4249559c035c012482f609ca1c55e7496c15c02114815176b50fca4b370f31f"
+    }
+  },
+  "recuentos": {
+    "registros_medidos_bytes": 10004,
+    "cuarentena_fila": 4,
+    "bronce_validado": 10000,
+    "cuarentena_valor": 3503,
+    "duplicados_exactos": 0,
+    "fusionados_splink": 1440,
+    "entidades_oro": 8560,
+    "valores_secundarios": 26106
+  },
+  "productos_oro": {
+    "clientes": {
+      "ruta": "datos/oro/clientes.parquet",
+      "filas": 8560,
+      "columnas": 56,
+      "bytes": 599613,
+      "sha256": "875d075609605bee53de913eaa05dc6cafa945c957a0fa684bfa2e96b7c0b139"
+    },
+    "clientes_valores": {
+      "ruta": "datos/oro/clientes_valores.parquet",
+      "filas": 26106,
+      "columnas": 6,
+      "bytes": 263322,
+      "sha256": "493918c48beccf682e9940a60160a297ef97f226daeced4861f750004afa00d6"
+    },
+    "cuarentena": {
+      "ruta": "datos/oro/cuarentena.parquet",
+      "filas": 3507,
+      "columnas": 9,
+      "bytes": 48637,
+      "sha256": "a436b304b17b7140aa3f54ea219b2951373086f54071c70992c2f33f5f040ec9"
+    },
+    "mapa_duplicados": {
+      "ruta": "datos/oro/mapa_duplicados.parquet",
+      "filas": 10000,
+      "columnas": 9,
+      "bytes": 52364,
+      "sha256": "bbaba7e01f8ffe59429ada8905bebe8bc7224dd0fc61ead269439fe5014b3a4b"
+    },
+    "informe_calidad": {
+      "ruta": "datos/oro/informe_calidad.md",
+      "bytes": 5537,
+      "sha256": "a4d848f8cd1c31f80357285d9d6e708a1f2c6bb0b5da98cfa08a95cfb8a86795"
+    },
+    "duckdb_vistas": {
+      "ruta": "datos/oro/clientes_oro.duckdb",
+      "vistas": [
+        "clientes",
+        "clientes_valores",
+        "cuarentena",
+        "mapa_duplicados"
+      ],
+      "bytes": 274432
+    }
+  },
+  "auditoria_plata_conservada": {
+    "ruta": "datos/plata/dataset_sucio_4_4_match.parquet",
+    "motivo": "Claves _match conservadas en plata para auditar Splink"
+  }
+}

@@ -1,0 +1,15 @@
+n;id_registro;tramo;motivo;indicadores
+1;dataset_sucio:000897;1;voraz: activo_x, dni_otro_formato, dni_repetido, fecha_alta_dd_mm, importe_euro, importe_punto, invisible, nbsp, nombre_mayusculas, tab;tab, nbsp, invisible, nombre_mayusculas, activo_x, dni_otro_formato, importe_punto, importe_euro, fecha_alta_dd_mm, dni_repetido
+2;dataset_sucio:000049;1;voraz: duplicado_exacto, fecha_con_palabras, fuente_variante, nulo, nulo_disfrazado;nulo, nulo_disfrazado, fuente_variante, importe_euro, fecha_con_palabras, duplicado_exacto
+3;dataset_sucio:002224;1;voraz: ciudad_alias, cp_no_ciudad, espacio_borde, relleno, salto_linea;relleno, espacio_borde, nbsp, salto_linea, ciudad_alias, fecha_alta_dd_mm, dni_repetido, cp_no_ciudad
+4;dataset_sucio:002591;1;voraz: acento_combinable, email_varios, fecha_imposible, tel_extension;espacio_borde, acento_combinable, tel_extension, email_varios, fecha_imposible
+5;dataset_sucio:000484;1;voraz: anio_2_cifras, cp_4_cifras, doble_espacio;doble_espacio, cp_4_cifras, dni_otro_formato, importe_punto, anio_2_cifras, fecha_alta_dd_mm, duplicado_exacto
+6;dataset_sucio:000797;1;voraz: alta_antes_nacimiento, anio_imposible, importe_negativo;nulo_disfrazado, espacio_borde, importe_negativo, anio_imposible, fecha_alta_dd_mm, alta_antes_nacimiento
+7;dataset_sucio:000828;1;voraz: mojibake, tel_cientifico;nulo_disfrazado, mojibake, cp_4_cifras, tel_cientifico, duplicado_exacto
+8;dataset_sucio:000843;1;voraz: email_mal_formado, tel_extranjero;tab, tel_extranjero, email_mal_formado
+9;dataset_sucio:006505;2;voraz: iso_dia_mes, nombre_intercambiado;nulo_disfrazado, doble_espacio, importe_punto, iso_dia_mes, fecha_alta_dd_mm, nombre_intercambiado
+10;dataset_sucio:000119;1;voraz: tel_varios;activo_x, tel_varios
+11;dataset_sucio:000046;1;control: la fila más limpia (0 indicadores);""
+12;dataset_sucio:000034;1;registro multilínea de la línea 34 (etapa 1);nulo_disfrazado, salto_linea
+13;dataset_sucio:009492;2;pareja de duplicado exacto (7a);nulo, nulo_disfrazado, fuente_variante, importe_euro, fecha_con_palabras, duplicado_exacto
+14;dataset_sucio:005834;2;pareja de DNI repetido con otros datos (7c);relleno, nombre_mayusculas, dni_otro_formato, email_mal_formado, dni_repetido

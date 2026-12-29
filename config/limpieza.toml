@@ -1,0 +1,228 @@
+# Reglas de limpieza, deduplicación y consolidación (etapas 4.2 a 6).
+# La 7 también lee de aquí los catálogos, el relleno, las fechas y las reglas de consolidación; la 8, solo las fechas.
+# Las reglas se cambian aquí, no en los notebooks.
+
+[nulos_disfrazados]
+# Textos que ocupan el lugar de un dato sin serlo. Pasan a nulo real.
+# Se comparan enteros, en minúsculas y con el valor ya normalizado, así que "Nadal" no coincide con
+# "na", y no hace falta listar las variantes con espacios de más o caracteres invisibles.
+# Los valores de relleno (00000, 600000000, 1900-01-01, test@test.com) no van aquí: tienen un formato
+# válido y los trata la 4.3. Tampoco la "X" de activo, que se resuelve en [catalogos.activo].
+global = ["n/a", "na", "null", "none", "-", "--", "?", "sin dato", "s/d", "desconocido"]
+
+[nulos_disfrazados.por_columna]
+# Solo cuentan como nulo en su columna.
+telefono = ["sin telefono", "sin teléfono"]
+
+# Etapa 4.3: parseo y validación
+
+[referencias]
+# Fechas fijas en vez de date.today(), para que repetir el pipeline otro día dé el mismo resultado.
+exportacion = 2026-09-01   # la declara el pie del archivo; ningún dato puede ser posterior
+recepcion   = 2026-11-11   # fecha de carga del archivo en el pipeline; la etapa 1 tiene la misma en su celda 0b
+
+[relleno]
+# Valores con formato válido que no son datos. El canónico queda nulo, con motivo valor_de_relleno.
+codigo_postal = ["00000", "99999"]
+# fecha_nac se compara ya convertida a aaaa-mm-dd. Cada una de estas fechas aparece en 30 filas o más,
+# cuando por azar no llegaría a una
+fecha_nac = ["0000-00-00", "1900-01-01", "1970-01-01", "9999-12-31"]
+# telefono se compara con el número nacional, sin prefijo ni separadores. phonenumbers da por válidos
+# 600000000 y 666666666, así que solo se detectan con esta lista
+telefono = ["600000000", "666666666", "999999999", "123456789", "000000000", "0"]
+
+# email se compara en minúsculas. Fuera de estos cinco, ningún email válido se repite más de 3 veces
+email = ["noreply@empresa.com", "a@a.com", "prueba@prueba.com", "test@test.com", "xxx@xxx.com"]
+
+[telefono]
+region = "ES"                 # se aplica cuando el número no trae prefijo internacional
+extranjeros_validos = true    # hay 55 números de México; el país se guarda en telefono_pais
+
+[rangos]
+# El máximo de fecha_nac es la fecha de exportación de [referencias].
+fecha_nac_min = 1900-01-01
+fecha_nac_pivote_siglo = 26   # años de 2 cifras: 00–26 pasa a 20xx y 27–99 a 19xx
+
+[correcciones]
+# Cada corrección se puede desactivar. Con false, el valor se valida como llegó.
+codigo_postal_cero_inicial = true   # "3463" → "03463": se perdió el cero inicial (encajan con su ciudad 1.081 de los 1.082 que la traen)
+fecha_nac_serial_excel     = true   # "16901" → 1946-04-09: número de serie de Excel, días desde el 30/12/1899
+telefono_quitar_decimal    = true   # "604596055.0" → "604596055": rastro de un número decimal
+email_arroba_doble         = true   # "a@@b.com" → "a@b.com"
+email_coma_por_arroba      = true   # "fulano.detal,example.com" → "fulano.detal@example.com", solo si no hay @
+email_quitar_espacios      = false  # "fulano detal@…": el espacio podía ser un punto o un guion. La 4.3d no tiene esta corrección: con true no cambia nada
+email_dominio              = true   # erratas de dominio, según [email.dominios]
+texto_mayusculas           = true   # "RUBÉN JAVI" → "Rubén Javi"
+texto_intercambio          = true   # nombre y apellido cruzados, cuando el email indica el orden contrario
+texto_mojibake_tardio      = true   # 2 nombres con mojibake en forma NFD, que la 4.1 no detecta
+
+[email]
+minusculas = true             # tanto la parte local como el dominio
+
+[email.dominios]
+# Errata = dominio correcto. Solo se corrige lo que está en esta lista. Si aparece un dominio parecido
+# a uno frecuente (similitud ≥ 0,8) que no esté aquí ni en no_corregir, la 4.3d se detiene.
+"gmial.com"      = "gmail.com"
+"gamil.com"      = "gmail.com"
+"gmail.con"      = "gmail.com"
+"gmai.com"       = "gmail.com"
+"gmail.co"       = "gmail.com"
+"hotmail.con"    = "hotmail.com"
+"hotmail.es.com" = "hotmail.com"
+"hotmal.com"     = "hotmail.com"
+"hotmial.com"    = "hotmail.com"
+"outlok.es"      = "outlook.es"
+"outlook.e"      = "outlook.es"
+"yaho.es"        = "yahoo.es"
+"yahoo.ess"      = "yahoo.es"
+
+[email.no_corregir]
+# Dominios legítimos que se parecen a uno frecuente. En esta carga no hay ninguno.
+dominios = []
+
+[catalogos.activo]
+# Se compara en minúsculas. La "X" (889 filas) no se interpreta: no hay forma de saber si es un sí o un no.
+verdadero = ["si", "sí", "s", "true", "1", "yes", "activo"]
+falso     = ["no", "n", "false", "0", "inactivo"]
+ambiguo   = ["x"]
+
+[catalogos.fuente]
+# Se compara en minúsculas. tienda y tienda_fisica se dejan separadas: nada confirma que sean la misma fuente.
+valores = ["web", "crm", "call_center", "tienda", "tienda_fisica"]
+
+[catalogos.ciudad]
+# Clave en minúsculas y sin tildes = nombre canónico, en castellano y con tildes.
+# Las variantes se contrastaron con el código postal: en todas sus filas, la provincia es la de la ciudad.
+# Una ciudad que no esté aquí sale con motivo valor_desconocido.
+"almeria"    = "Almería"
+"avila"      = "Ávila"
+"leon"       = "León"
+"cordoba"    = "Córdoba"
+"vigo"       = "Vigo"
+"albacete"   = "Albacete"
+"granada"    = "Granada"
+"valencia"   = "Valencia"
+"valladolid" = "Valladolid"
+"malaga"     = "Málaga"
+"cadiz"      = "Cádiz"
+"sevilla"    = "Sevilla"
+"alicante"   = "Alicante"
+"zaragoza"   = "Zaragoza"
+"madrid"     = "Madrid"
+"bilbao"     = "Bilbao"
+"gijon"      = "Gijón"
+"barcelona"  = "Barcelona"
+"palma"      = "Palma"
+"a coruna"   = "A Coruña"
+# Variantes: alias, nombres en otras lenguas y erratas
+"la coruna"            = "A Coruña"
+"coruna"               = "A Coruña"
+"zaragoca"             = "Zaragoza"
+"bilbo"                = "Bilbao"
+"alacant"              = "Alicante"
+"seville"              = "Sevilla"
+"sevila"               = "Sevilla"
+"mdrid"                = "Madrid"
+"madird"               = "Madrid"
+"xixon"                = "Gijón"
+"palma de mallorca"    = "Palma"
+"valencia ciudad"      = "Valencia"
+"barcelona (cataluna)" = "Barcelona"
+"barna"                = "Barcelona"
+"bcn"                  = "Barcelona"
+
+[catalogos.provincia]
+# Ciudad canónica = dos primeras cifras del CP de su provincia. La 4.3f lo usa para cruzar CP y ciudad.
+"Almería" = "04"
+"Ávila" = "05"
+"León" = "24"
+"Córdoba" = "14"
+"Vigo" = "36"
+"Albacete" = "02"
+"Granada" = "18"
+"Valencia" = "46"
+"Valladolid" = "47"
+"Málaga" = "29"
+"Cádiz" = "11"
+"Sevilla" = "41"
+"Alicante" = "03"
+"Zaragoza" = "50"
+"Madrid" = "28"
+"Bilbao" = "48"
+"Gijón" = "33"
+"Barcelona" = "08"
+"Palma" = "07"
+"A Coruña" = "15"
+
+[cruces]
+# Coherencia entre columnas (4.3f). El conflicto se marca y los dos valores se conservan, porque los datos
+# no dicen cuál de los dos está mal.
+alta_edad_minima = 0   # años cumplidos al darse de alta; con 0, solo es conflicto un alta anterior al nacimiento
+
+[matching]
+# Claves de matching de la 4.4 (columnas _match). Solo las usa Splink y no llegan a la capa oro.
+# Todas van en minúsculas, sin tildes ni diéresis, con los signos convertidos en espacio.
+quitar_particulas    = false   # "de la Vázquez" y "Vázquez" siguen siendo distintos; quitarlas afectaría a 4.036 filas de apellido
+conservar_enie       = true    # "Muñoz" y "Munoz" siguen siendo distintos; cambiar ñ por n afectaría a 95 filas de apellido
+dni_letra_incorrecta = true    # sus 8 cifras se usan en dni_match; en 60 de los 349 coinciden con un DNI válido de otra fila
+regla_gmail          = true    # Gmail ignora los puntos y la +etiqueta de la parte local
+gmail_dominios       = ["gmail.com", "googlemail.com"]
+
+[texto]
+particulas = ["de", "del", "la", "las", "los", "y", "i"]   # van en minúscula dentro de un nombre propio
+
+[deduplicacion]
+# Deduplicación exacta (5.1). Compara los valores que salen de la 4.2. El linaje queda fuera, porque
+# id_registro y fila_origen son distintos en cada copia.
+incluir_id_cliente = true                        # es clave de negocio: otro id es otro registro
+orden              = ["fecha_carga", "id_registro"]   # se conserva la carga más antigua y, dentro de ella, la primera fila
+
+[splink]
+# Umbrales para decidir los pares (5.2b). El modelo que entrena la 5.2a está en config/modelo_splink.json.
+umbral_aceptacion = 0.999   # desde aquí se unen sin revisar; es alto porque fusionar a dos personas es el error más caro
+umbral_revision   = 0.5     # entre los dos umbrales, cola de revisión; por debajo, se descarta
+muestra_aceptados = 30      # pares aceptados al azar que se contrastan con el etiquetado por regla (etapa 5.2b)
+semilla_muestra   = 52
+
+[consolidacion]
+# Survivorship (etapa 6): de cada clúster sale un registro, y cada campo toma el mejor valor de sus filas.
+# Se comparan los valores canónicos de la 4.3. En la lista de cada campo, las primeras reglas tienen prioridad:
+#   valido         un canónico válido, antes que uno inválido o sin dato
+#   anio_conocido  si no hay fecha de nacimiento válida, una fila que al menos tenga el año
+#   coherente      CP y nacimiento: de una fila sin conflicto en la 4.3f. Ciudad y alta: que encajen con
+#                  el CP y el nacimiento ya elegidos para la entidad
+#   mejor_formato  la forma con más tildes de las que ya existen en el clúster
+#   sin_etiqueta   el email sin +etiqueta, que es el mismo buzón
+#   mas_frecuente  el valor que más se repite en el clúster
+#   mas_antigua    la fecha menor
+#   id_menor       el id_registro menor. Va siempre la última, para que el desempate sea determinista
+intercambio_nombre_apellido = true   # si dos filas tienen nombre y apellido cruzados, decide la frecuencia de cada uno en la tabla
+
+[consolidacion.reglas]
+# El orden de los campos importa: "coherente" necesita el CP antes que la ciudad y el nacimiento antes que el alta.
+id_cliente            = ["valido", "id_menor"]                                   # este es el principal; todos van a la tabla secundaria
+nombre                = ["valido", "mejor_formato", "id_menor"]
+apellido              = ["valido", "mejor_formato", "id_menor"]
+dni                   = ["valido", "mas_frecuente", "id_menor"]
+fecha_nac             = ["valido", "anio_conocido", "coherente", "mas_frecuente", "id_menor"]
+telefono              = ["valido", "mas_frecuente", "id_menor"]
+email                 = ["valido", "sin_etiqueta", "mas_frecuente", "id_menor"]
+codigo_postal         = ["valido", "coherente", "mas_frecuente", "id_menor"]
+ciudad                = ["valido", "coherente", "mas_frecuente", "id_menor"]
+direccion             = ["valido", "mas_frecuente", "id_menor"]
+direccion_complemento = ["valido", "mas_frecuente", "id_menor"]                  # si hay varios, se marca en complemento_varios
+fecha_alta            = ["valido", "coherente", "mas_antigua", "id_menor"]
+importe_total         = ["valido", "mas_frecuente", "id_menor"]                  # se elige uno y no se suman: las copias repiten el mismo importe
+activo                = ["valido", "mas_frecuente", "id_menor"]
+fuente                = ["valido", "id_menor"]                                   # la lista completa queda en "fuentes"
+
+[consolidacion.juntos]
+# Columnas que se toman de la misma fila que su campo.
+telefono  = ["telefono_tipo", "telefono_pais", "telefono_ext"]
+fecha_nac = ["fecha_nac_anio"]
+
+[consolidacion.multivalor]
+# Tabla secundaria en formato largo: los id_cliente y los teléfonos y emails válidos de cada entidad, con su fila de origen.
+id_cliente = ["id_cliente"]
+telefono   = ["telefono_canon", "telefono_2"]
+email      = ["email_canon", "email_2"]

@@ -1,0 +1,201 @@
+columna;antes;despues;resultado;pasos;filas
+apellido;	DÃƒÂ­az;	Díaz;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;  CerdÃ¡n ;  Cerdán ;reparado;encode latin-1 → decode utf-8;1
+apellido;  JULIÃ�-BARBERO ;  JULIÁ-BARBERO ;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+apellido;  Pont-�vila ;  Pont-�vila ;irrecuperable;"";1
+apellido;  SÃ�NCHEZ ;  SÁNCHEZ ;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;2
+apellido;AguilÃ³;Aguiló;reparado;encode latin-1 → decode utf-8;1
+apellido;AguilÃƒÂ³;Aguiló;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;AgustÃ­;Agustí;reparado;encode latin-1 → decode utf-8;1
+apellido;AgustÃ­n;Agustín;reparado;encode latin-1 → decode utf-8;1
+apellido;AlarcÃ³n;Alarcón;reparado;encode latin-1 → decode utf-8;1
+apellido;AlemÃ¡n;Alemán;reparado;encode latin-1 → decode utf-8;2
+apellido;Aller-ChacÃ³n;Aller-Chacón;reparado;encode latin-1 → decode utf-8;1
+apellido;AlmazÃ¡n;Almazán;reparado;encode latin-1 → decode utf-8;1
+apellido;Almaz�n;Almazán;reconstruido;diccionario de la columna;1
+apellido;AmorÃ³s;Amorós;reparado;encode latin-1 → decode utf-8;1
+apellido;AndrÃ©s;Andrés;reparado;encode latin-1 → decode utf-8;2
+apellido;AntÃºnez;Antúnez;reparado;encode latin-1 → decode utf-8;1
+apellido;Arana-FrÃ­as;Arana-Frías;reparado;encode latin-1 → decode utf-8;1
+apellido;AvilÃ©s;Avilés;reparado;encode latin-1 → decode utf-8;1
+apellido;AyllÃ³n;Ayllón;reparado;encode latin-1 → decode utf-8;1
+apellido;BarragÃ¡n;Barragán;reparado;encode latin-1 → decode utf-8;1
+apellido;BartolomÃ©;Bartolomé;reparado;encode latin-1 → decode utf-8;1
+apellido;BaÃ±os;Baños;reparado;encode latin-1 → decode utf-8;1
+apellido;BeltrÃƒÂ¡n;Beltrán;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;BermÃºdez;Bermúdez;reparado;encode latin-1 → decode utf-8;1
+apellido;BermÃºdez-Blanca;Bermúdez-Blanca;reparado;encode latin-1 → decode utf-8;1
+apellido;BlÃ¡zquez;Blázquez;reparado;encode latin-1 → decode utf-8;2
+apellido;CalderÃ³n;Calderón;reparado;encode latin-1 → decode utf-8;1
+apellido;CaparrÃ³s;Caparrós;reparado;encode latin-1 → decode utf-8;1
+apellido;CatalÃ¡;Catalá;reparado;encode latin-1 → decode utf-8;1
+apellido;CatalÃ¡n;Catalán;reparado;encode latin-1 → decode utf-8;2
+apellido;CaÃ±as;Cañas;reparado;encode latin-1 → decode utf-8;1
+apellido;CaÃ±izares-MuÃ±oz;Cañizares-Muñoz;reparado;encode latin-1 → decode utf-8;1
+apellido;ChacÃ³n;Chacón;reparado;encode latin-1 → decode utf-8;1
+apellido;ChacÃƒÂ³n;Chacón;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;Cort�s;Cortés;reconstruido;diccionario de la columna;1
+apellido;CÃ¡ceres;Cáceres;reparado;encode latin-1 → decode utf-8;1
+apellido;CÃ©spedes;Céspedes;reparado;encode latin-1 → decode utf-8;1
+apellido;CÃƒÂ©spedes;Céspedes;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;DurÃ¡n;Durán;reparado;encode latin-1 → decode utf-8;1
+apellido;DÃ­az;Díaz;reparado;encode latin-1 → decode utf-8;1
+apellido;EchevarrÃƒÂ­a;Echevarría;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;EscrivÃ¡;Escrivá;reparado;encode latin-1 → decode utf-8;1
+apellido;EspaÃ±a;España;reparado;encode latin-1 → decode utf-8;1
+apellido;EspaÃƒÂ±a;España;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;FRÃ�AS;FRÍAS;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+apellido;FalcÃ³;Falcó;reparado;encode latin-1 → decode utf-8;1
+apellido;Falc�;Falcó;reconstruido;diccionario de la columna;1
+apellido;GalvÃ¡n;Galván;reparado;encode latin-1 → decode utf-8;1
+apellido;GarcÃ­a;García;reparado;encode latin-1 → decode utf-8;2
+apellido;GarzÃ³n;Garzón;reparado;encode latin-1 → decode utf-8;2
+apellido;GascÃ³n;Gascón;reparado;encode latin-1 → decode utf-8;1
+apellido;GimÃ©nez;Giménez;reparado;encode latin-1 → decode utf-8;1
+apellido;GonzÃ¡lez;González;reparado;encode latin-1 → decode utf-8;1
+apellido;Gonz�lez;González;reconstruido;diccionario de la columna;1
+apellido;GuillÃ©n;Guillén;reparado;encode latin-1 → decode utf-8;1
+apellido;GuzmÃ¡n;Guzmán;reparado;encode latin-1 → decode utf-8;1
+apellido;GuzmÃƒÂ¡n;Guzmán;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;GÃ¡rate;Gárate;reparado;encode latin-1 → decode utf-8;1
+apellido;HervÃƒÂ¡s;Hervás;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;IbaÃƒÂ±ez;Ibañez;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;2
+apellido;IbÃƒÂ¡ÃƒÂ±ez;Ibáñez;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;IÃ±iguez;Iñiguez;reparado;encode latin-1 → decode utf-8;1
+apellido;JaÃƒÂ©n;Jaén;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;JordÃ¡;Jordá;reparado;encode latin-1 → decode utf-8;1
+apellido;JordÃ¡n;Jordán;reparado;encode latin-1 → decode utf-8;1
+apellido;JordÃƒÂ¡;Jordá;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;JÃƒÂ¡uregui;Jáuregui;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;2
+apellido;LeÃ³n-Vera;León-Vera;reparado;encode latin-1 → decode utf-8;1
+apellido;LlabrÃ©s;Llabrés;reparado;encode latin-1 → decode utf-8;3
+apellido;LladÃ³;Lladó;reparado;encode latin-1 → decode utf-8;1
+apellido;LledÃ³;Lledó;reparado;encode latin-1 → decode utf-8;2
+apellido;MarÃ­;Marí;reparado;encode latin-1 → decode utf-8;4
+apellido;MascarÃ³;Mascaró;reparado;encode latin-1 → decode utf-8;1
+apellido;MelÃ©ndez;Meléndez;reparado;encode latin-1 → decode utf-8;1
+apellido;MenÃ©ndez;Menéndez;reparado;encode latin-1 → decode utf-8;3
+apellido;MontalbÃ¡n;Montalbán;reparado;encode latin-1 → decode utf-8;1
+apellido;Morera-PiÃ±a;Morera-Piña;reparado;encode latin-1 → decode utf-8;1
+apellido;MorÃ¡n-Cuenca;Morán-Cuenca;reparado;encode latin-1 → decode utf-8;1
+apellido;MÃ¡rquez;Márquez;reparado;encode latin-1 → decode utf-8;1
+apellido;MÃ©ndez;Méndez;reparado;encode latin-1 → decode utf-8;1
+apellido;MÃºgica;Múgica;reparado;encode latin-1 → decode utf-8;1
+apellido;NoguÃ©s-Zamorano;Nogués-Zamorano;reparado;encode latin-1 → decode utf-8;1
+apellido;NuÃ±ez;Nuñez;reparado;encode latin-1 → decode utf-8;1
+apellido;NÃºÃ±ez;Núñez;reparado;encode latin-1 → decode utf-8;1
+apellido;NÃƒÂºÃƒÂ±ez;Núñez;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;OrdÃƒÂ³ÃƒÂ±ez;Ordóñez;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;OrtuÃƒÂ±o;Ortuño;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;PallarÃ¨s;Pallarès;reparado;encode latin-1 → decode utf-8;1
+apellido;PallarÃƒÂ¨s;Pallarès;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;PatiÃ±o;Patiño;reparado;encode latin-1 → decode utf-8;1
+apellido;PavÃ³n;Pavón;reparado;encode latin-1 → decode utf-8;1
+apellido;PeÃ±alver;Peñalver;reparado;encode latin-1 → decode utf-8;2
+apellido;Pizarro-CuÃƒÂ©llar;Pizarro-Cuéllar;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;PiÃ±ol;Piñol;reparado;encode latin-1 → decode utf-8;1
+apellido;PiÃ±ol-Tejero;Piñol-Tejero;reparado;encode latin-1 → decode utf-8;1
+apellido;PiÃƒÂ±ol;Piñol;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;PÃ©rez;Pérez;reparado;encode latin-1 → decode utf-8;1
+apellido;RamÃ­rez;Ramírez;reparado;encode latin-1 → decode utf-8;1
+apellido;Rinc�n-Torres;Rinc�n-Torres;irrecuperable;"";1
+apellido;RodrÃ­guez;Rodríguez;reparado;encode latin-1 → decode utf-8;1
+apellido;RoldÃ¡n;Roldán;reparado;encode latin-1 → decode utf-8;1
+apellido;Rold��n-Carri��n;Rold��n-Carri��n;irrecuperable;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8;1
+apellido;RomÃ¡n;Román;reparado;encode latin-1 → decode utf-8;1
+apellido;RosellÃ³;Roselló;reparado;encode latin-1 → decode utf-8;1
+apellido;RossellÃ³-CastejÃ³n;Rosselló-Castejón;reparado;encode latin-1 → decode utf-8;1
+apellido;RÃ�OS;RÍOS;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+apellido;SANTAMARÃ�A;SANTAMARÍA;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;2
+apellido;SanmartÃ­n;Sanmartín;reparado;encode latin-1 → decode utf-8;1
+apellido;SantamarÃ­a;Santamaría;reparado;encode latin-1 → decode utf-8;2
+apellido;SÃ¡enz-Toledo;Sáenz-Toledo;reparado;encode latin-1 → decode utf-8;1
+apellido;SÃ¡ez;Sáez;reparado;encode latin-1 → decode utf-8;1
+apellido;ValcÃƒÂ¡rcel-Alonso;Valcárcel-Alonso;reparado;encode sloppy-windows-1252 → decode utf-8 → encode latin-1 → decode utf-8;1
+apellido;ValdÃ©s;Valdés;reparado;encode latin-1 → decode utf-8;1
+apellido;ValentÃ­n;Valentín;reparado;encode latin-1 → decode utf-8;2
+apellido;Valent�n;Valentín;reconstruido;diccionario de la columna;1
+apellido;VelÃ¡zquez;Velázquez;reparado;encode latin-1 → decode utf-8;1
+apellido;bauzÃ ;bauzà;reparado;encode latin-1 → decode utf-8;1
+apellido;carreÃ±o;carreño;reparado;encode latin-1 → decode utf-8;1
+apellido;de la FernÃ¡ndez;de la Fernández;reparado;encode latin-1 → decode utf-8;1
+apellido;de la JuÃ¡rez;de la Juárez;reparado;encode latin-1 → decode utf-8;1
+apellido;de la PeirÃ³;de la Peiró;reparado;encode latin-1 → decode utf-8;1
+apellido;de la SebastiÃ¡n;de la Sebastián;reparado;encode latin-1 → decode utf-8;1
+apellido;de la TerrÃ³n;de la Terrón;reparado;encode latin-1 → decode utf-8;1
+apellido;de la roldÃ¡n;de la roldán;reparado;encode latin-1 → decode utf-8;1
+apellido;ib��ez;ibáñez;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+apellido;lujÃ¡n;luján;reparado;encode latin-1 → decode utf-8;1
+apellido;nicolÃ¡s;nicolás;reparado;encode latin-1 → decode utf-8;1
+apellido;Ã�lamo;Álamo;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+apellido;Ã�lvaro;Álvaro;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;	CEBRIÃ�N;	CEBRIÁN;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;	MarÃ­a Dolores;	María Dolores;reparado;encode latin-1 → decode utf-8;1
+nombre;  BartolomÃ© ;  Bartolomé ;reparado;encode latin-1 → decode utf-8;1
+nombre;  BegoÃ±a Lola ;  Begoña Lola ;reparado;encode latin-1 → decode utf-8;1
+nombre;  JosÃ© Ã�ngel ;  José Ángel ;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;  LEÃ“N ;  LEÓN ;reparado;encode sloppy-windows-1252 → decode utf-8;1
+nombre;  Ã‰dgar ;  Édgar ;reparado;encode sloppy-windows-1252 → decode utf-8;1
+nombre;ADÃ�N ;ADÁN ;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;2
+nombre;AarÃ³n Jaime;Aarón Jaime;reparado;encode latin-1 → decode utf-8;1
+nombre;AdriÃ¡n;Adrián;reparado;encode latin-1 → decode utf-8;1
+nombre;Agapito JerÃ³nimo;Agapito Jerónimo;reparado;encode latin-1 → decode utf-8;2
+nombre;AmÃ©rico;Américo;reparado;encode latin-1 → decode utf-8;1
+nombre;AndrÃ©s ;Andrés ;reparado;apply decode_inconsistent_utf8;1
+nombre;AngÃ©lica Crescencia;Angélica Crescencia;reparado;encode latin-1 → decode utf-8;1
+nombre;Anselma de DÃ©bora;Anselma de Débora;reparado;encode latin-1 → decode utf-8;1
+nombre;BartolomÃ©;Bartolomé;reparado;encode latin-1 → decode utf-8;1
+nombre;BernabÃ©;Bernabé;reparado;encode latin-1 → decode utf-8;1
+nombre;CLÃ�MACO;CLÍMACO;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;Carlos VÃ­ctor;Carlos Víctor;reparado;encode latin-1 → decode utf-8;1
+nombre;Chus de la Ã�gueda;Chus de la �gueda;con pérdida;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8;1
+nombre;ClÃ­maco;Clímaco;reparado;encode latin-1 → decode utf-8;1
+nombre;ClÃ­maco de la LÃ¡zaro;Clímaco de la Lázaro;reparado;encode latin-1 → decode utf-8;2
+nombre;ConcepciÃ³n;Concepción;reparado;encode latin-1 → decode utf-8;1
+nombre;CÃ©sar del BernabÃ©;César del Bernabé;reparado;encode latin-1 → decode utf-8;1
+nombre;Dan del JosÃ© MarÃ­a;Dan del José María;reparado;encode latin-1 → decode utf-8;1
+nombre;DÃ©bora;Débora;reparado;encode latin-1 → decode utf-8;1
+nombre;EVA MARÃ�A;EVA MARÍA;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;EstefanÃ­a de Hilda;Estefanía de Hilda;reparado;encode latin-1 → decode utf-8;1
+nombre;Eulalia de la Ã�urea;Eulalia de la �urea;con pérdida;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8;1
+nombre;HipÃ³lito ;Hipólito ;reparado;apply decode_inconsistent_utf8;1
+nombre;HÃ©ctor;Héctor;reparado;encode latin-1 → decode utf-8;1
+nombre;IsaÃ­as;Isaías;reparado;encode latin-1 → decode utf-8;1
+nombre;JEREMÃ�AS DEL DEMETRIO;JEREM�AS DEL DEMETRIO;con pérdida;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8;1
+nombre;JoaquÃ­n Ã�ngel;Joaquín �ngel;con pérdida;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8;1
+nombre;Jose  Antonio EspiridiÃ³n;Jose  Antonio Espiridión;reparado;encode latin-1 → decode utf-8;1
+nombre;JosÃ© Antonio;José Antonio;reparado;encode latin-1 → decode utf-8;1
+nombre;JosÃ© Manuel de la Alfonso;José Manuel de la Alfonso;reparado;encode latin-1 → decode utf-8;1
+nombre;LuÃ­s;Luís;reparado;encode latin-1 → decode utf-8;1
+nombre;MARÃ�A JOSÃ‰;MARÍA JOSÉ;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;MarÃ­a BelÃ©n;María Belén;reparado;encode latin-1 → decode utf-8;1
+nombre;MarÃ­a BelÃ©n Leticia;María Belén Leticia;reparado;encode latin-1 → decode utf-8;1
+nombre;MarÃ­a Cristina;María Cristina;reparado;encode latin-1 → decode utf-8;1
+nombre;MarÃ­a Dolores;María Dolores;reparado;encode latin-1 → decode utf-8;1
+nombre;MarÃ­a Teresa;María Teresa;reparado;encode latin-1 → decode utf-8;1
+nombre;MarÃ­a Ã�ngeles;María Ángeles;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;Miguel Ã�ngel;Miguel Ángel;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;Miguel Ã�ngel David;Miguel �ngel David;con pérdida;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8;1
+nombre;NÃºÃ±ez;Núñez;reparado;encode latin-1 → decode utf-8;1
+nombre;Omar  FermÃ­n;Omar  Fermín;reparado;encode latin-1 → decode utf-8;1
+nombre;PacÃ­fica;Pacífica;reparado;encode latin-1 → decode utf-8;1
+nombre;PlÃ¡cido Edu;Plácido Edu;reparado;encode latin-1 → decode utf-8;1
+nombre;PurificaciÃ³n;Purificación;reparado;encode latin-1 → decode utf-8;1
+nombre;TOÃ‘O;TOÑO;reparado;encode sloppy-windows-1252 → decode utf-8;1
+nombre;ToÃ±o;Toño;reparado;encode latin-1 → decode utf-8;2
+nombre;Tris​tÃ¡n;Tris​tán;reparado;apply decode_inconsistent_utf8;1
+nombre;VerÃ³nica;Verónica;reparado;encode latin-1 → decode utf-8;1
+nombre;VÃ­ctor;Víctor;reparado;encode latin-1 → decode utf-8;1
+nombre;asunciÃ³n;asunción;reparado;encode latin-1 → decode utf-8;1
+nombre;elÃ­as;elías;reparado;encode latin-1 → decode utf-8;1
+nombre;hernÃ¡n;hernán;reparado;encode latin-1 → decode utf-8;1
+nombre;isaÃ­as de nicodemo;isaías de nicodemo;reparado;encode latin-1 → decode utf-8;1
+nombre;luis Ã¡ngel;luis ángel;reparado;encode latin-1 → decode utf-8;1
+nombre;marÃ­a del carmen;maría del carmen;reparado;encode latin-1 → decode utf-8;1
+nombre;Ã“scar;Óscar;reparado;encode sloppy-windows-1252 → decode utf-8;1
+nombre;Ã‰DGAR DEL CRISTÃ“BAL;ÉDGAR DEL CRISTÓBAL;reparado;encode sloppy-windows-1252 → decode utf-8;1
+nombre;Ã‰dgar del CristÃ³bal;Édgar del Cristóbal;reparado;encode sloppy-windows-1252 → decode utf-8;1
+nombre;Ã�gata;Ágata;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;Ã�ngela;Ángela;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;Ã�urea;Áurea;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1
+nombre;Ã�Ã‘IGO HERNÃ�N;ÍÑIGO HERNÁN;reconstruido;encode sloppy-windows-1252 → transcode replace_lossy_sequences → decode utf-8 → diccionario de la columna;1

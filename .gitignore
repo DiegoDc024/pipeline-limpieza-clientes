@@ -1,0 +1,52 @@
+# Capas intermedias: las regenera el pipeline
+datos/bronce/*
+!datos/bronce/.gitkeep
+datos/plata/*
+!datos/plata/.gitkeep
+
+# Vistas de DuckDB: guardan rutas absolutas del equipo
+*.duckdb
+*.duckdb.*
+datos/oro/.tmp_*/
+
+# Informes HTML de data-profiling y Splink
+*.html
+
+# Entornos, cachés y credenciales
+.venv*/
+venv/
+__pycache__/
+.ipynb_checkpoints/
+.vscode/
+*.log
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+id_rsa*
+id_ed25519*
+credentials*.json
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Solo se publica el CSV sintético; cualquier otro archivo de entrada se queda fuera
+datos/raw/*
+!datos/raw/dataset_sucio.csv
+
+# Editores, hojas de cálculo y otros archivos locales
+.idea/
+env/
+*.xlsx
+~$*
+*.nbconvert.ipynb
+*.db
+*.sqlite
+.envrc
+.netrc
+.pypirc
+secrets.toml

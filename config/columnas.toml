@@ -1,0 +1,28 @@
+# Contrato de entrada del archivo de clientes (etapa 3).
+# Lo lee notebooks/etapa_3_validacion.ipynb. Las reglas se cambian aquí, no en el notebook.
+
+[alias]
+# Nombre con el que llega la columna = nombre canónico (snake_case, sin tildes ni espacios).
+# Solo están las cuatro que llegan con otro nombre.
+"Nombre"    = "nombre"
+"apellido " = "apellido"      # la cabecera trae un espacio al final
+"teléfono"  = "telefono"
+"e-mail"    = "email"
+
+[columnas]
+# Linaje que añade la etapa 1. Si falla alguna, el error es del pipeline y no del archivo recibido.
+linaje = ["id_registro", "archivo_origen", "fila_origen", "tramo", "fecha_carga", "hash_archivo"]
+
+# Las 14 del origen, con su nombre canónico. Si falta una se rechaza el archivo completo,
+# porque todas se usan en las etapas siguientes.
+obligatorias = [
+    "id_cliente", "nombre", "apellido", "telefono", "email", "fecha_nac", "ciudad",
+    "codigo_postal", "dni", "direccion", "fecha_alta", "importe_total", "activo", "fuente",
+]
+
+[umbrales]
+# Dan un aviso, pero no rechazan el archivo. No hay cargas anteriores con las que calcularlos,
+# así que son valores de partida.
+desviacion_filas = 0.10   # diferencia admitida con el total que declara el pie del archivo: ±10 %
+pct_nulos        = 0.10   # nulos reales por columna; los disfrazados se tratan en la 4.2
+long_max         = 255    # caracteres por valor; uno más largo suele ser varias filas unidas por una comilla sin cerrar
